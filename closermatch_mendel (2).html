@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CloserMatch — Mendel</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --w:#FCFCFD;--bk:#11161C;--or:#E44400;--bl:#004FF8;
+  --or-lt:#FBF0EC;--or-bd:#F5C4AD;
+  --g1:#EDF1F5;--g15:#D0D8E0;--g2:#98A4B5;--g3:#606E81;--g4:#344153;
+  --bl-lt:#EBF0FE;--bl-bd:#A3BCF8;
+  --gn:#1A6B42;--gn-lt:#EDF7F2;--gn-bd:#A3D9BC;
+}
+body{font-family:'Inter',sans-serif;background:var(--w);color:var(--bk);font-size:13px;height:100vh;overflow:hidden}
+.shell{display:flex;flex-direction:column;height:100vh}
+
+.keybar{background:var(--g1);border-bottom:1px solid var(--g15);padding:8px 16px;display:flex;align-items:center;gap:8px;flex-shrink:0;flex-wrap:wrap}
+.kl{font-size:11px;font-weight:600;color:var(--g3);white-space:nowrap}
+.ki{flex:1;min-width:200px;max-width:380px;border:1.5px solid var(--g15);border-radius:7px;padding:6px 10px;font-family:'Inter',sans-serif;font-size:11px;color:var(--bk);background:var(--w);outline:none;transition:border-color .2s}
+.ki:focus{border-color:var(--bl)}
+.ki::placeholder{color:var(--g2)}
+.kb{padding:6px 14px;background:var(--bk);color:var(--w);border:none;border-radius:7px;font-family:'Inter',sans-serif;font-size:11px;font-weight:600;cursor:pointer;transition:background .15s}
+.kb:hover{background:var(--g4)}
+.kok{font-size:11px;font-weight:500;color:var(--gn)}
+.kerr{font-size:11px;font-weight:500;color:var(--or)}
+
+.hdr{border-bottom:1px solid var(--g15);padding:0 16px;height:46px;flex-shrink:0;display:flex;align-items:center;background:var(--w)}
+.brand{display:flex;align-items:center;gap:8px}
+.iso{width:26px;height:26px;background:var(--bk);border-radius:7px;display:grid;place-items:center;flex-shrink:0}
+.wm{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:15px;color:var(--bk)}
+.tg{font-size:9px;font-weight:500;color:var(--g3);background:var(--g1);border:1px solid var(--g15);border-radius:4px;padding:2px 6px;text-transform:uppercase;letter-spacing:.5px}
+.upd{font-size:9px;color:var(--g2);margin-left:4px}
+
+.cols{display:grid;grid-template-columns:290px 1fr;flex:1;min-height:0}
+
+.left{border-right:1px solid var(--g15);overflow-y:auto;background:var(--w)}
+.ls{padding:12px;border-bottom:1px solid var(--g15)}
+.sl{font-size:9px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--g2);margin-bottom:8px}
+
+.country-group{margin-bottom:10px}
+.country-label{font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--g3);padding:4px 0 4px 2px;display:flex;align-items:center;gap:5px}
+.flag{font-size:12px}
+
+.rc{border:1px solid var(--g15);border-radius:8px;padding:8px 10px;margin-bottom:4px;background:var(--w)}
+.rc:last-child{margin-bottom:0}
+.rt{display:flex;align-items:center;gap:7px;margin-bottom:5px}
+.av{width:24px;height:24px;border-radius:50%;background:var(--bk);display:grid;place-items:center;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:9px;color:var(--w);flex-shrink:0}
+.rn{font-size:11px;font-weight:600;color:var(--bk)}
+.rs{font-size:10px;color:var(--g3)}
+.chips{display:flex;gap:3px;flex-wrap:wrap}
+.chip{font-size:9px;font-weight:500;padding:1px 5px;border-radius:4px;border:1px solid var(--g15);color:var(--g3);background:var(--g1)}
+.co{border-color:var(--or-bd);color:var(--or);background:var(--or-lt)}
+.cb{border-color:var(--bl-bd);color:var(--bl);background:var(--bl-lt)}
+.cg{border-color:var(--gn-bd);color:var(--gn);background:var(--gn-lt)}
+.cp{border-color:#C084FC;color:#7C3AED;background:#F5F3FF}
+
+.fb{padding:12px}
+.fh{font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:700;color:var(--bk);display:flex;align-items:center;gap:6px;margin-bottom:9px}
+.lib{width:16px;height:16px;background:#0a66c2;border-radius:3px;display:grid;place-items:center;font-size:7px;font-weight:800;color:white;flex-shrink:0}
+.hint{background:#EEF4FB;border:1px solid #C5D9F0;border-radius:6px;padding:7px 9px;font-size:10px;color:#2E6DAD;line-height:1.5;margin-bottom:9px}
+.hint strong{font-weight:600}
+.fd{margin-bottom:8px}
+.fl{font-size:10px;font-weight:500;color:var(--g4);margin-bottom:3px;display:flex;align-items:center;gap:3px}
+.ld{width:11px;height:11px;background:#0a66c2;border-radius:2px;display:grid;place-items:center;font-size:6px;font-weight:800;color:white;flex-shrink:0}
+.fl span{color:var(--g2);font-weight:400}
+textarea,select{width:100%;border:1.5px solid var(--g15);border-radius:7px;padding:7px 9px;font-family:'Inter',sans-serif;font-size:11px;color:var(--bk);background:var(--w);outline:none;transition:border-color .2s}
+textarea{resize:vertical;line-height:1.5}
+textarea:focus,select:focus{border-color:var(--bl)}
+textarea::placeholder{color:var(--g2)}
+.la{border-color:#C5D9F0!important;background:#F8FBFF!important;min-height:62px}
+.la:focus{border-color:#0a66c2!important}
+.btn{width:100%;padding:10px;background:var(--or);color:var(--w);border:none;border-radius:8px;font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:700;cursor:pointer;transition:background .15s;margin-top:6px;display:flex;align-items:center;justify-content:center;gap:6px}
+.btn:hover{background:#C63D00}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+
+.right{overflow-y:scroll;padding:14px 18px;background:var(--g1);display:flex;flex-direction:column;gap:10px}
+.right::-webkit-scrollbar{width:6px}
+.right::-webkit-scrollbar-track{background:var(--g1)}
+.right::-webkit-scrollbar-thumb{background:var(--g2);border-radius:3px}
+.right::-webkit-scrollbar-thumb:hover{background:var(--g3)}
+.left::-webkit-scrollbar{width:4px}
+.left::-webkit-scrollbar-thumb{background:var(--g15);border-radius:2px}
+
+.emp{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:60px 20px}
+.eiso{width:44px;height:44px;border-radius:12px;background:var(--bk);display:grid;place-items:center}
+.etit{font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:700;color:var(--bk)}
+.esub{font-size:11px;color:var(--g3);max-width:240px;line-height:1.7}
+
+.card{background:var(--w);border:1px solid var(--g15);border-radius:10px;padding:13px}
+.eye{font-size:9px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--g2);margin-bottom:8px;display:flex;align-items:center;gap:5px}
+.ppills{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
+.pp{background:var(--g1);border:1px solid var(--g15);border-radius:5px;padding:2px 7px;font-size:10px;color:var(--g4);display:flex;align-items:center;gap:3px}
+.pp strong{color:var(--bk);font-weight:600}
+
+.wcard{background:var(--w);border:2px solid var(--or);border-radius:10px;padding:14px;position:relative}
+.wcard::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--or);border-radius:10px 10px 0 0}
+.wtag{display:inline-flex;align-items:center;gap:4px;background:var(--or-lt);border:1px solid var(--or-bd);border-radius:5px;padding:2px 8px;font-size:9px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--or);margin-bottom:10px}
+.wrow{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.wav{width:38px;height:38px;border-radius:10px;background:var(--bk);display:grid;place-items:center;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:13px;color:var(--w);flex-shrink:0}
+.wname{font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:700;color:var(--bk)}
+.wmeta{font-size:10px;color:var(--g3);margin-top:1px}
+.sbox{margin-left:auto;text-align:right;flex-shrink:0}
+.snum{font-family:'Plus Jakarta Sans',sans-serif;font-size:28px;font-weight:800;color:var(--or);line-height:1;letter-spacing:-1px}
+.slbl{font-size:9px;color:var(--g2)}
+.btrack{height:3px;background:var(--g1);border-radius:2px;overflow:hidden;margin-bottom:10px}
+.bfill{height:100%;background:var(--or);border-radius:2px;transition:width 1s cubic-bezier(.22,1,.36,1)}
+.reas{font-size:12px;line-height:1.8;color:var(--g4);border-left:3px solid var(--or);padding-left:11px;margin-bottom:10px}
+.facts{display:flex;flex-wrap:wrap;gap:4px}
+.fact{background:var(--gn-lt);color:var(--gn);border:1px solid var(--gn-bd);border-radius:5px;padding:2px 7px;font-size:10px;font-weight:500}
+
+.sdiv{font-size:9px;font-weight:600;color:var(--g2);letter-spacing:1.5px;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.sdiv::after{content:'';flex:1;height:1px;background:var(--g15)}
+.agrid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.acard{background:var(--w);border:1px solid var(--g15);border-radius:8px;padding:10px}
+.arank{font-size:9px;font-weight:600;color:var(--g2);letter-spacing:1px;text-transform:uppercase;margin-bottom:3px}
+.aname{font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:700;color:var(--bk);margin-bottom:2px}
+.ascore{font-size:18px;font-weight:700;color:var(--g3);line-height:1;margin-bottom:3px}
+.areason{font-size:10px;color:var(--g3);line-height:1.5}
+.warncard{background:#FEF9EC;border:1px solid #F5D98A;border-radius:8px;padding:9px 11px;font-size:11px;color:#7C5A0A;display:flex;gap:7px}
+.sig{background:#FEF9EC;border:1px solid #F5D98A;color:#7C5A0A;border-radius:4px;padding:1px 6px;font-size:9px;font-weight:500}
+
+.lw{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:60px 20px}
+.sp{width:28px;height:28px;border:2px solid var(--g15);border-top-color:var(--or);border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.lt{font-size:11px;color:var(--g3);font-weight:500}
+.ld2::after{content:'.';animation:dots 1.5s steps(3,end) infinite}
+@keyframes dots{0%{content:'.'}33%{content:'..'}66%{content:'...'}}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<div class="keybar">
+  <span class="kl">🔑 API Key de Anthropic:</span>
+  <input class="ki" type="password" id="kf" placeholder="sk-ant-api03-..." />
+  <button class="kb" onclick="saveKey()">Guardar</button>
+  <span id="ks"></span>
+</div>
+
+<div class="hdr">
+  <div class="brand">
+    <div class="iso">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+        <path d="M4 18L8 6L12 14L16 6L20 18" stroke="#FCFCFD" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="12" cy="4" r="1.5" fill="#E44400"/>
+      </svg>
+    </div>
+    <span class="wm">Mendel</span>
+    <span class="tg">CloserMatch</span>
+    <span class="upd">· Actualizado 6 abril 2026</span>
+  </div>
+</div>
+
+<div class="cols">
+  <div class="left">
+    <div class="ls">
+      <div class="sl">Equipo comercial</div>
+      <div id="reps-list"></div>
+    </div>
+    <div class="fb">
+      <div class="fh"><div class="lib">in</div>Pega perfiles de LinkedIn</div>
+      <div class="hint"><strong>¿Cómo?</strong> Abre el perfil → Ctrl+A / Cmd+A → copia → pega aquí.</div>
+
+      <div class="fd">
+        <div class="fl">🌎 País de la cuenta</div>
+        <select id="pais" onchange="updateZonas()">
+          <option value="">Selecciona un país</option>
+          <option value="mx">🇲🇽 México</option>
+          <option value="ar">🇦🇷 Argentina</option>
+          <option value="cl">🇨🇱 Chile</option>
+        </select>
+      </div>
+
+      <div class="fd" id="zona-wrap" style="display:none">
+        <div class="fl">📍 Zona / Ciudad</div>
+        <select id="zona">
+          <option value="">Selecciona una zona</option>
+        </select>
+      </div>
+
+      <div class="fd">
+        <div class="fl"><div class="ld">in</div> Perfil del contacto</div>
+        <textarea class="la" id="c1" rows="4" placeholder="Pega el texto del perfil LinkedIn del contacto..."></textarea>
+      </div>
+      <div class="fd">
+        <div class="fl"><div class="ld">in</div> Página de empresa <span>(recomendado)</span></div>
+        <textarea class="la" id="c2" rows="3" placeholder="Pega el texto de la página de empresa..."></textarea>
+      </div>
+      <div class="fd">
+        <div class="fl">Contexto adicional <span>(opcional)</span></div>
+        <textarea id="c3" rows="2" placeholder="Urgencia, competidores activos, presupuesto aprobado..."></textarea>
+      </div>
+      <button class="btn" id="abtn" onclick="go()">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        Encontrar mejor match
+      </button>
+    </div>
+  </div>
+
+  <div class="right" id="right">
+    <div class="emp">
+      <div class="eiso">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M4 18L8 6L12 14L16 6L20 18" stroke="#FCFCFD" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="12" cy="4" r="1.5" fill="#E44400"/>
+        </svg>
+      </div>
+      <div class="etit">Listo para asignar</div>
+      <div class="esub">Selecciona el país, pega el perfil LinkedIn y encuentra el mejor comercial.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── EQUIPO COMPLETO ────────────────────────────────────────────────────────
+const ALL_REPS = {
+  // MÉXICO - CDMX
+  'AM': {id:'82927304',name:'Agustín Merli',country:'mx',zone:'cdmx',deals:56,acv:1403,spec:'Manufactura · Industria · Servicios',
+    pains:'Falta de control corporativo, reembolsos ineficientes, cajas chicas, integración SAP, múltiples razones sociales',
+    obj:'Competidor Clara activo, integración SAP HANA, duplicidad de servicios, estados financieros sin auditar',
+    notes:'Mayor pipeline activo CDMX (56 deals). Fuerte en manufactura, industria y servicios medianas-grandes. Experto manejando competencia Clara.'},
+  'JC': {id:'79723056',name:'Jorge Cervera',country:'mx',zone:'cdmx',deals:18,acv:1617,spec:'Logística · Automotriz · Retail',
+    pains:'Gastos en efectivo no deducibles, control personal en campo, comprobación sin terminales',
+    obj:'Deducibilidad gastos en efectivo, cajeros OXXO no disponibles, competencia Broxel',
+    notes:'ACV alto en CDMX ($1,617). Especialista en personal en campo: operadores, representantes médicos, trasladistas.'},
+  'FL': {id:'76758067',name:'Florencia Lara',country:'mx',zone:'cdmx',deals:37,acv:868,spec:'Servicios · Legal · B2C Corporativo',
+    pains:'Control por unidad de negocio, visibilidad financiera, tickets manuales en eventos, deducibilidad',
+    obj:'Costo fijo vs. uso estacional, costo por empresa vs. consolidado, malas experiencias con Alquimia/Suma Pay',
+    notes:'Segunda en volumen CDMX (37 deals). Fuerte con despachos legales y organizaciones con múltiples unidades de negocio.'},
+  'FM': {id:'82927227',name:'Fernando Mena',country:'mx',zone:'cdmx',deals:50,acv:959,spec:'Salud · Corporativos · Servicios MX',
+    pains:'Gestión manual de gastos, reembolsos lentos, falta de control en gastos de campo, deducibilidad',
+    obj:'Costo de implementación, integración con sistemas internos, necesidad de aprobaciones múltiples',
+    notes:'50 deals activos en México. Fuerte en sector salud y corporativos de servicios. Complementa bien la zona CDMX.'},
+  // MÉXICO - Monterrey
+  'GV': {id:'83751397',name:'Gilberto Vázquez',country:'mx',zone:'monterrey',deals:30,acv:1824,spec:'Manufactura pesada · Industrial MTY',
+    pains:'Gestión manual de facturas, separación gastos/combustible, conciliación contable',
+    obj:'Restricciones corporativas (empresas japonesas), integración SAP interna, reportes personalizados',
+    notes:'ACV más alto del equipo MX ($1,824). Especialista en industriales pesados MTY, incluyendo filiales de corporativos extranjeros.'},
+  // MÉXICO - Bajío
+  'AT': {id:'89452908',name:'Andrea Teele',country:'mx',zone:'bajio',deals:17,acv:2400,spec:'Manufactura · Industrial Bajío',
+    pains:'Control de viáticos en Excel, comprobantes manuales, falta de visibilidad en tiempo real',
+    obj:'Necesita aprobación de jefe/contabilidad, ajuste a presupuesto, SAP Business One en implementación',
+    notes:'ACV más alto del equipo ($2,400). Zona León y Bajío. Manufactura industrial de alto valor.'},
+  // MÉXICO - Sur
+  'MA': {id:'87241766',name:'Mariel Alejos',country:'mx',zone:'sur',deals:18,acv:672,spec:'Servicios · Manufactura ligera MID',
+    pains:'Gastos con contratistas temporales, tarjetas para personal no fijo, líneas de crédito fluctuantes',
+    obj:'Costo fijo para uso intermitente, contratistas no son empleados, aceptación internacional',
+    notes:'Zona Mérida y sureste. Experiencia con empresas de modelo por proyecto/contratistas.'},
+  // MÉXICO - GDL
+  'PF': {id:'1196819072',name:'Patricio Fernández',country:'mx',zone:'gdl',deals:22,acv:453,spec:'Fintech · Movilidad · GDL',
+    pains:'Validación SAT, gastos por proyecto, integración Odoo, soporte 24/7, bloqueo tarjetas extranjero',
+    obj:'Historial crediticio limitado, bloqueo tarjetas en otros países, malas experiencias previas',
+    notes:'Referente en Guadalajara. Fuerte en fintech, movilidad y startups. Maneja muy bien objeciones de confianza.'},
+  // ARGENTINA
+  'MN': {id:'83417323',name:'Matías Nisenbaum',country:'ar',zone:'argentina',deals:80,acv:862,spec:'Industria · Servicios · Corporativos ARG',
+    pains:'Gestión manual de gastos, control de reembolsos, falta de visibilidad financiera en tiempo real',
+    obj:'Historial crediticio limitado, integración con sistemas locales, costo vs. valor en mercado argentino',
+    notes:'Mayor pipeline de Argentina (80 deals). Muy activo en manufactura, servicios y corporativos locales.'},
+  'MMO': {id:'88751993',name:'Mariano Monte de Oca',country:'ar',zone:'argentina',deals:16,acv:617,spec:'Servicios · Finanzas · Startups ARG',
+    pains:'Control de gastos corporativos, proceso manual de reembolsos, falta de tarjetas para equipos',
+    obj:'Costo de plataforma, adopción del equipo, integración con contabilidad local',
+    notes:'16 deals activos en Argentina. Fuerte en servicios, finanzas y startups en crecimiento.'},
+  // CHILE
+  'MJ': {id:'83416404',name:'Mario Jaramillo',country:'cl',zone:'chile',deals:34,acv:63,spec:'Manufactura · Energía · Corporativos CL',
+    pains:'Gestión manual de facturas, control de gastos de campo, separación de categorías de gasto',
+    obj:'Integración con sistemas ERP locales, costo en USD vs CLP, aprobaciones corporativas',
+    notes:'34 deals activos en Chile. Fuerte en manufactura, energía y corporativos locales.'},
+  'DL': {id:'720951300',name:'Dylan Liniado',country:'cl',zone:'chile',deals:33,acv:187,spec:'Tecnología · Servicios · Startups CL',
+    pains:'Control de gastos en empresas tech, reembolsos lentos, falta de tarjetas virtuales',
+    obj:'Integración con herramientas tech, costo fijo vs. uso, proceso de aprobación de crédito',
+    notes:'33 deals activos en Chile. Fuerte en tecnología, servicios digitales y startups chilenas.'},
+};
+
+const ZONAS = {
+  mx: [
+    {value:'cdmx', label:'Ciudad de México'},
+    {value:'monterrey', label:'Monterrey'},
+    {value:'bajio', label:'Bajío (León, Querétaro, Aguascalientes)'},
+    {value:'sur', label:'Sur de México (Mérida, Oaxaca, Cancún)'},
+    {value:'gdl', label:'Guadalajara'},
+  ],
+  ar: [{value:'argentina', label:'Argentina'}],
+  cl: [{value:'chile', label:'Chile'}],
+};
+
+const ZONE_REPS = {
+  'mx-cdmx':      ['AM','JC','FL','FM'],
+  'mx-monterrey': ['GV'],
+  'mx-bajio':     ['AT'],
+  'mx-sur':       ['MA'],
+  'mx-gdl':       ['PF'],
+  'ar-argentina': ['MN','MMO'],
+  'cl-chile':     ['MJ','DL'],
+};
+
+// ── API KEY ────────────────────────────────────────────────────────────────
+let KEY = localStorage.getItem('cm_mendel_key') || '';
+
+function saveKey(){
+  const v=document.getElementById('kf').value.trim();
+  const s=document.getElementById('ks');
+  if(!v){s.textContent='Pega tu key primero';s.className='kerr';return;}
+  if(!v.startsWith('sk-ant-')){s.textContent='Debe empezar con sk-ant-';s.className='kerr';return;}
+  KEY=v; localStorage.setItem('cm_mendel_key',v);
+  s.textContent='✓ Guardada'; s.className='kok';
+}
+
+if(KEY){
+  document.getElementById('kf').placeholder='••••••••••••••••••• (guardada)';
+  document.getElementById('ks').textContent='✓ Guardada';
+  document.getElementById('ks').className='kok';
+}
+
+// ── ZONAS ─────────────────────────────────────────────────────────────────
+function updateZonas(){
+  const pais = document.getElementById('pais').value;
+  const zonaWrap = document.getElementById('zona-wrap');
+  const zonaSelect = document.getElementById('zona');
+  if(!pais){ zonaWrap.style.display='none'; renderReps([]); return; }
+  const opts = ZONAS[pais] || [];
+  zonaSelect.innerHTML = '<option value="">Selecciona una zona</option>' +
+    opts.map(z=>`<option value="${z.value}">${z.label}</option>`).join('');
+  zonaWrap.style.display = 'block';
+  // Si solo hay una zona, seleccionarla automáticamente
+  if(opts.length === 1){
+    zonaSelect.value = opts[0].value;
+    renderReps(getActiveReps());
+  } else {
+    renderReps([]);
+  }
+  zonaSelect.onchange = () => renderReps(getActiveReps());
+}
+
+function getActiveReps(){
+  const pais = document.getElementById('pais').value;
+  const zona = document.getElementById('zona').value;
+  if(!pais || !zona) return [];
+  const key = `${pais}-${zona}`;
+  const ids = ZONE_REPS[key] || [];
+  return ids.map(id => ALL_REPS[id]).filter(Boolean);
+}
+
+// ── RENDER EQUIPO ─────────────────────────────────────────────────────────
+function repChipClass(r){
+  if(r.country==='mx' && r.zone==='cdmx') return 'co';
+  if(r.country==='mx') return 'cb';
+  if(r.country==='ar') return 'cg';
+  return 'cp';
+}
+
+function renderReps(reps){
+  const container = document.getElementById('reps-list');
+  if(!reps || reps.length === 0){
+    // Mostrar todos agrupados por país
+    const mx = Object.values(ALL_REPS).filter(r=>r.country==='mx');
+    const ar = Object.values(ALL_REPS).filter(r=>r.country==='ar');
+    const cl = Object.values(ALL_REPS).filter(r=>r.country==='cl');
+    container.innerHTML = [
+      renderGroup('🇲🇽 México', mx),
+      renderGroup('🇦🇷 Argentina', ar),
+      renderGroup('🇨🇱 Chile', cl),
+    ].join('');
+    return;
+  }
+  container.innerHTML = reps.map(r => repCard(r, true)).join('');
+}
+
+function renderGroup(label, reps){
+  return `<div class="country-group">
+    <div class="country-label">${label}</div>
+    ${reps.map(r => repCard(r, false)).join('')}
+  </div>`;
+}
+
+function repCard(r, highlight){
+  const i = r.name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  const cc = repChipClass(r);
+  const zoneLabel = r.zone === 'cdmx' ? 'CDMX' : r.zone === 'monterrey' ? 'MTY' :
+    r.zone === 'bajio' ? 'Bajío' : r.zone === 'sur' ? 'Sur MX' :
+    r.zone === 'gdl' ? 'GDL' : r.zone === 'argentina' ? 'ARG' : 'CHL';
+  const border = highlight ? 'border:1.5px solid var(--or);' : '';
+  return `<div class="rc" style="${border}">
+    <div class="rt"><div class="av">${i}</div><div><div class="rn">${r.name}</div><div class="rs">${r.spec}</div></div></div>
+    <div class="chips"><span class="chip ${cc}">📍 ${zoneLabel}</span><span class="chip">${r.deals} deals</span><span class="chip">$${r.acv.toLocaleString()} ACV</span></div>
+  </div>`;
+}
+
+// ── ANÁLISIS ──────────────────────────────────────────────────────────────
+async function go(){
+  if(!KEY){alert('Pon tu API Key arriba y haz clic en Guardar');return;}
+  const c1=document.getElementById('c1').value.trim();
+  const c2=document.getElementById('c2').value.trim();
+  const c3=document.getElementById('c3').value.trim();
+  const pais=document.getElementById('pais').value;
+  const zona=document.getElementById('zona').value;
+
+  if(!c1){alert('Pega al menos el perfil del contacto para continuar');return;}
+  if(!pais){alert('Selecciona el país de la cuenta');return;}
+  if(!zona){alert('Selecciona la zona / ciudad');return;}
+
+  const activeReps = getActiveReps();
+  if(!activeReps.length){alert('No hay comerciales configurados para esta zona');return;}
+
+  const R=document.getElementById('right');
+  R.innerHTML=`<div class="lw"><div class="sp"></div><div class="lt">Analizando perfiles<span class="ld2"></span></div></div>`;
+  document.getElementById('abtn').disabled=true;
+
+  const paisLabel = pais==='mx'?'México':pais==='ar'?'Argentina':'Chile';
+  const zonaLabel = ZONAS[pais]?.find(z=>z.value===zona)?.label || zona;
+
+  const ri = activeReps.map(r=>
+    `• ${r.name} | ${zonaLabel} | ${r.deals} deals | ACV $${r.acv} | ${r.spec}\n  Dolores: ${r.pains}\n  Objeciones: ${r.obj}\n  Contexto: ${r.notes}`
+  ).join('\n\n');
+
+  const prompt=`Eres un experto en sales strategy para Mendel (tarjetas corporativas y gestión de gastos empresariales B2B) en ${paisLabel}.
+
+Analiza el texto en bruto de LinkedIn. Extrae info clave. Determina qué comercial tiene mejor fit considerando especialidad, ACV de sus cuentas, dolores históricos y objeciones que sabe manejar. La cuenta es de ${zonaLabel}, ${paisLabel}.
+
+## LINKEDIN — CONTACTO
+${c1}
+
+## LINKEDIN — EMPRESA
+${c2||'(no proporcionado)'}
+
+## CONTEXTO ADICIONAL
+${c3||'(ninguno)'}
+
+## EQUIPO DISPONIBLE PARA ${zonaLabel.toUpperCase()}, ${paisLabel.toUpperCase()} (datos reales HubSpot, 6 abril 2026)
+${ri}
+
+Responde SOLO con JSON puro sin markdown:
+{"parsed":{"contactName":"nombre","contactTitle":"cargo","company":"empresa","industry":"industria","companySize":"tamaño estimado","location":"ciudad","keySignals":["señal 1","señal 2","señal 3"],"profileSummary":"1-2 frases: tipo de persona, background, qué le importaría en una reunión de ventas con Mendel"},"winner":{"name":"nombre exacto del ganador","score":88,"reasoning":"3-4 oraciones concretas: empresa, cargo del contacto, dolores específicos que el comercial sabe resolver y objeciones que ya ha manejado con cuentas similares","keyFactors":["Factor 1","Factor 2","Factor 3"]},"alternatives":[{"name":"segundo nombre exacto","score":71,"brief":"Por qué es segunda opción."},{"name":"tercero nombre exacto","score":55,"brief":"Por qué es tercera opción."}],"warning":"Alerta importante si hay algo a considerar. String vacío si no aplica."}`;
+
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true','x-api-key':KEY},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1200,messages:[{role:'user',content:prompt}]})
+    });
+    if(!res.ok){const e=await res.json();throw new Error(e.error?.message||`HTTP ${res.status}`);}
+    const data=await res.json();
+    const txt=data.content.map(i=>i.text||'').join('');
+    draw(JSON.parse(txt.replace(/```json|```/g,'').trim()), paisLabel, zonaLabel);
+  }catch(err){
+    R.innerHTML=`<div class="lw"><div style="font-size:22px">⚠️</div><div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:700">${err.message.includes('401')?'API Key inválida':err.message.includes('fetch')||err.message.includes('Network')?'Abre desde localhost:8080':'Error al analizar'}</div><div style="font-size:10px;color:var(--g3);max-width:260px;text-align:center;line-height:1.6">${err.message}</div></div>`;
+  }finally{
+    document.getElementById('abtn').disabled=false;
+  }
+}
+
+// ── RENDER RESULTADO ──────────────────────────────────────────────────────
+function draw(r, paisLabel, zonaLabel){
+  const p=r.parsed||{};
+  const rep=Object.values(ALL_REPS).find(x=>x.name===r.winner.name)||{name:r.winner.name,spec:'',zone:''};
+  const i=rep.name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+
+  const pills=[
+    p.contactName?`<div class="pp">👤 <strong>${p.contactName}</strong>${p.contactTitle?' · '+p.contactTitle:''}</div>`:'',
+    p.company?`<div class="pp">🏢 ${p.company}</div>`:'',
+    p.industry?`<div class="pp">🏭 ${p.industry}</div>`:'',
+    p.companySize?`<div class="pp">📊 ${p.companySize}</div>`:'',
+    p.location?`<div class="pp">📍 ${p.location}</div>`:'',
+    `<div class="pp">🌎 ${paisLabel} · ${zonaLabel}</div>`,
+  ].filter(Boolean).join('');
+
+  const sigs=p.keySignals?.length?`<div style="display:flex;flex-wrap:wrap;gap:3px;margin-top:5px">${p.keySignals.map(s=>`<span class="sig">⚡ ${s}</span>`).join('')}</div>`:'';
+  const facts=r.winner.keyFactors?.length?`<div class="facts">${r.winner.keyFactors.map(f=>`<span class="fact">✓ ${f}</span>`).join('')}</div>`:'';
+  const alts=r.alternatives?.filter(a=>a.name&&a.name.trim()).length?`<div class="sdiv">Otras opciones</div><div class="agrid">${r.alternatives.filter(a=>a.name&&a.name.trim()).map((a,idx)=>`<div class="acard"><div class="arank">#${idx+2} alternativa</div><div class="aname">${a.name}</div><div class="ascore">${a.score}<span style="font-size:10px;color:var(--g2)">/100</span></div><div class="areason">${a.brief}</div></div>`).join('')}</div>`:'';
+  const warn=r.warning?`<div class="warncard"><span>⚠️</span><span>${r.warning}</span></div>`:'';
+
+  document.getElementById('right').innerHTML=`
+    <div class="card"><div class="eye"><div style="width:13px;height:13px;background:#0a66c2;border-radius:3px;display:grid;place-items:center;font-size:6px;font-weight:800;color:white">in</div>Perfil analizado</div><div class="ppills">${pills}</div>${p.profileSummary?`<div style="font-size:11px;color:var(--g3);line-height:1.6;margin-top:3px">💬 ${p.profileSummary}</div>`:''}${sigs}</div>
+    <div class="wcard"><div class="wtag">🎯 Mejor match asignado</div><div class="wrow"><div class="wav">${i}</div><div style="flex:1;min-width:0"><div class="wname">${r.winner.name}</div><div class="wmeta">${rep.spec} · 📍 ${zonaLabel} · ${rep.deals||''} deals · $${rep.acv?.toLocaleString()||''} ACV</div></div><div class="sbox"><div class="snum">${r.winner.score}</div><div class="slbl">match score</div></div></div><div class="btrack"><div class="bfill" style="width:0%" id="bf"></div></div><div class="reas">${r.winner.reasoning}</div>${facts}</div>
+    ${warn}${alts}`;
+  setTimeout(()=>{const bf=document.getElementById('bf');if(bf)bf.style.width=r.winner.score+'%';},80);
+  document.getElementById('right').scrollTop=0;
+}
+
+renderReps([]);
+</script>
+</body>
+</html>
